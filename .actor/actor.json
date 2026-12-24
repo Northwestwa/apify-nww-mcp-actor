@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "nww-verification-energy-mcp",
+  "title": "NorthWest Wa Verification & Canadian Energy MCP",
+  "description": "Read-only dual-rail MCP server and Apify Actor wrapping NorthWest Wa public verification and Canadian energy intelligence APIs (x402 Manifest Drift, Canadian Counterparty Dossier, and Canadian Energy Site Brief) with free sample previews and pay-per-event fiat billing.",
+  "version": "1.0",
+  "usesStandbyMode": true,
+  "meta": {
+    "templateId": "ts-mcp-standby"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

@@ -1,0 +1,152 @@
+{
+  "title": "NorthWest Wa Verification & Canadian Energy MCP Input",
+  "description": "Select one read-only NorthWest Wa tool to execute. Keep sampleMode enabled (or select a *_sample tool) for free schema previews with $0.0000 PPE charge.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "tool"
+  ],
+  "properties": {
+    "tool": {
+      "title": "Tool",
+      "type": "string",
+      "description": "Read-only NorthWest Wa tool to run. Paid tools incur a pay-per-event charge only on HTTP 200 success when sampleMode is false.",
+      "enum": [
+        "x402_manifest_drift",
+        "x402_manifest_drift_sample",
+        "ca_counterparty_dossier",
+        "ca_counterparty_dossier_sample",
+        "ca_energy_site_brief",
+        "ca_energy_site_brief_sample"
+      ],
+      "enumTitles": [
+        "x402 Manifest Drift ($0.15 / 0.1500 USDC parity)",
+        "x402 Manifest Drift — Free Sample ($0.00)",
+        "Canadian Counterparty Dossier ($0.25 / 0.2500 USDC parity)",
+        "Canadian Counterparty Dossier — Free Sample ($0.00)",
+        "Canadian Energy Site Brief ($0.35 / 0.3500 USDC parity)",
+        "Canadian Energy Site Brief — Free Sample ($0.00)"
+      ],
+      "default": "x402_manifest_drift_sample",
+      "editor": "select"
+    },
+    "sampleMode": {
+      "title": "Free Sample Preview Mode",
+      "type": "boolean",
+      "description": "When true, routes any selected tool to its free /sample endpoint ($0.0000 charge) for schema testing and QA.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "origin": {
+      "sectionCaption": "x402 Manifest Drift Parameters",
+      "sectionDescription": "Used by x402_manifest_drift. Provide origin or url (public HTTPS only; never pays).",
+      "title": "Seller Origin (HTTPS)",
+      "type": "string",
+      "description": "Seller HTTPS origin to audit (e.g. https://seller.example.com); a full resource URL is normalized to its origin.",
+      "editor": "textfield"
+    },
+    "url": {
+      "title": "Seller URL Alias (HTTPS)",
+      "type": "string",
+      "description": "Alias for origin: seller HTTPS origin or any public HTTPS URL on that origin.",
+      "editor": "textfield"
+    },
+    "max_resources": {
+      "title": "Max Resources to Probe",
+      "type": "integer",
+      "description": "Optional maximum declared resources to probe (1-15, default 10).",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 10,
+      "editor": "number"
+    },
+    "corp_no": {
+      "sectionCaption": "Canadian Counterparty Dossier Parameters",
+      "sectionDescription": "Used by ca_counterparty_dossier. Provide at least one organization identifier (public organization-level records only).",
+      "title": "Federal Corporation Number",
+      "type": "string",
+      "description": "Optional federal corporation number (5-10 digits).",
+      "editor": "textfield"
+    },
+    "bn9": {
+      "title": "Canadian Business Number (BN9)",
+      "type": "string",
+      "description": "Optional 9-digit Canadian Business Number.",
+      "editor": "textfield"
+    },
+    "name": {
+      "title": "Organization Legal Name",
+      "type": "string",
+      "description": "Optional organization legal name (2-160 characters).",
+      "editor": "textfield"
+    },
+    "lei": {
+      "title": "ISO 17442 LEI",
+      "type": "string",
+      "description": "Optional 20-character ISO 17442 Legal Entity Identifier.",
+      "editor": "textfield"
+    },
+    "domain": {
+      "title": "Business Domain Hostname",
+      "type": "string",
+      "description": "Optional public business domain hostname (e.g. example.ca).",
+      "editor": "textfield"
+    },
+    "municipality": {
+      "sectionCaption": "Canadian Energy Site Brief Parameters",
+      "sectionDescription": "Used by ca_energy_site_brief. Provide municipality (with optional province) OR lat and lon.",
+      "title": "Canadian Municipality",
+      "type": "string",
+      "description": "Canadian municipality name (e.g. Edmonton); use with optional province, OR provide lat and lon.",
+      "editor": "textfield"
+    },
+    "province": {
+      "title": "Province / Territory",
+      "type": "string",
+      "description": "Optional 2-letter province/territory code or name (AB, BC, ..., YT).",
+      "editor": "textfield"
+    },
+    "lat": {
+      "title": "Latitude (WGS84)",
+      "type": "number",
+      "description": "Latitude in decimal degrees (WGS84), paired with lon instead of municipality.",
+      "editor": "number"
+    },
+    "lon": {
+      "title": "Longitude (WGS84)",
+      "type": "number",
+      "description": "Longitude in decimal degrees (WGS84), paired with lat instead of municipality.",
+      "editor": "number"
+    },
+    "radius_km": {
+      "title": "Project Search Radius (km)",
+      "type": "number",
+      "description": "Optional project search radius in km (1 to 500, default 50).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "editor": "number"
+    },
+    "kwp": {
+      "title": "Solar System Size (kWp DC)",
+      "type": "number",
+      "description": "Optional DC solar system size in kWp (0.1 to 100000, default 1).",
+      "minimum": 0.1,
+      "maximum": 100000,
+      "default": 1,
+      "editor": "number"
+    },
+    "orientation": {
+      "title": "Array Orientation Slug",
+      "type": "string",
+      "description": "Optional array orientation slug (default latitude_tilt).",
+      "editor": "textfield"
+    },
+    "project_type": {
+      "title": "NRCan Project Type Filter",
+      "type": "string",
+      "description": "Optional NRCan project type filter (e.g. solar, wind, storage, hydro, hydrogen, ccs).",
+      "editor": "textfield"
+    }
+  }
+}

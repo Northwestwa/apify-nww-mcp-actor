@@ -1,0 +1,22 @@
+{
+  "nww-x402-manifest-drift": {
+    "eventTitle": "x402 Manifest Drift Audit",
+    "eventDescription": "One live read-only x402 seller manifest vs. unpaid 402 quote consistency audit (parity with 0.1500 USDC on Base). Charged only on HTTP 200 success.",
+    "eventPriceUsd": 0.15
+  },
+  "nww-ca-counterparty-dossier": {
+    "eventTitle": "Canadian Counterparty Dossier",
+    "eventDescription": "One live read-only Canadian public organization dossier combining Corporations Canada (OGL-Canada), GLEIF LEI (CC0), and domain DNS/MX/HTTPS signals (parity with 0.2500 USDC on Base). Charged only on HTTP 200 success.",
+    "eventPriceUsd": 0.25
+  },
+  "nww-ca-energy-site-brief": {
+    "eventTitle": "Canadian Energy Site Brief",
+    "eventDescription": "One live read-only composite Canadian solar yield, nearby NRCan 2025 energy projects, StatCan generation mix, and CER electricity trade brief (parity with 0.3500 USDC on Base). Charged only on HTTP 200 success.",
+    "eventPriceUsd": 0.35
+  },
+  "nww-sample-preview": {
+    "eventTitle": "Free Sample Schema Preview",
+    "eventDescription": "Free offline sample JSON response for schema inspection and QA ($0.0000 charge).",
+    "eventPriceUsd": 0
+  }
+}
