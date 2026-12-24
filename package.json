@@ -1,0 +1,30 @@
+{
+  "name": "nww-verification-energy-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NorthWest Wa dual-rail Apify Pay-Per-Event (PPE) Actor and Standby Streamable HTTP MCP server wrapping verified read-only public data and verification endpoints.",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "overrides": {
+    "domutils": "^4.0.3",
+    "css-what": "^8.0.0",
+    "parse5": "^8.1.1",
+    "parse5-parser-stream": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2",
+    "htmlparser2": "^11.0.0"
+  }
+}
