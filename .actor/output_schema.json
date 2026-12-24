@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "NorthWest Wa Verification & Canadian Energy MCP Output",
+  "properties": {
+    "result": {
+      "type": "string",
+      "title": "MCP / Actor Result JSON",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
