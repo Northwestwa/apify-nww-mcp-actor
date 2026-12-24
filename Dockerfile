@@ -5,7 +5,7 @@ COPY --chown=myuser:myuser package*.json tsconfig.json ./
 RUN npm ci --include=dev --audit=false
 
 COPY --chown=myuser:myuser src ./src
-RUN npm run build
+RUN npm run build && cp -r dist /tmp/dist
 
 FROM apify/actor-node:22
 
@@ -14,8 +14,21 @@ RUN npm --quiet set progress=false \
     && npm ci --omit=dev --omit=optional --audit=false \
     && rm -rf ~/.npm
 
-COPY --from=builder --chown=myuser:myuser /home/myuser/dist ./dist
+COPY --from=builder --chown=myuser:myuser /tmp/dist ./dist
 COPY --chown=myuser:myuser .actor ./.actor
 COPY --chown=myuser:myuser README.md ./README.md
 
 CMD ["node", "dist/main.js"]
+
+
+
+
+
+
+
+
+
+
+
+
+
